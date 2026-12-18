@@ -84,6 +84,11 @@
             "name": "orders",
             "type": "integer",
             "description": "Executive orders that president signed that year."
+          },
+          {
+            "name": "year_total",
+            "type": "integer",
+            "description": "Executive orders signed that year by all presidents (differs from orders only in a year when the presidency changed hands)."
           }
         ],
         "primaryKey": [
@@ -230,7 +235,7 @@
     {
       "name": "orders-per-year",
       "title": "Trump signed more executive orders in 2025 than any president had in a year since 1942",
-      "description": "Executive orders signed each year, 1937 to date; in a year when the presidency changed hands the bar includes both presidents. The latest year is incomplete.",
+      "description": "Executive orders signed each year, 1937 to date; in a year when the presidency changed hands the count includes both presidents. The latest year is incomplete.",
       "resourceName": "orders-by-year",
       "specType": "plot",
       "spec": {
@@ -238,18 +243,7 @@
         "marginLeft": 48,
         "x": {
           "tickFormat": "d",
-          "label": null,
-          "ticks": [
-            1940,
-            1950,
-            1960,
-            1970,
-            1980,
-            1990,
-            2000,
-            2010,
-            2020
-          ]
+          "label": null
         },
         "y": {
           "grid": true,
@@ -257,11 +251,18 @@
         },
         "marks": [
           {
-            "type": "rectY",
+            "type": "areaY",
             "x": "year",
-            "y": "orders",
-            "interval": 1,
+            "y": "year_total",
             "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "year_total",
+            "stroke": "#111827",
             "tip": true
           },
           {

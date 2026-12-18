@@ -162,9 +162,10 @@ order_of = {name: i for i, (_, name, _) in enumerate(PRESIDENTS)}
 party_of = {name: party for _, name, party in PRESIDENTS}
 with open(os.path.join(D, "orders-by-year.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(["year", "president", "party", "orders"])
+    w.writerow(["year", "president", "party", "orders", "year_total"])
+    year_total = Counter(o["signed"][:4] for o in rows)
     for (y, p), n in sorted(by_year_pres.items(), key=lambda kv: (kv[0][0], order_of[kv[0][1]])):
-        w.writerow([y, p, party_of[p], n])
+        w.writerow([y, p, party_of[p], n, year_total[y]])
 
 # per president: totals, days in office covered, orders per year in office
 last = max(o["signed"] for o in rows)
