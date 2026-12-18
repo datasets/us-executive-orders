@@ -268,11 +268,6 @@
                 "year": 1943,
                 "v": 380,
                 "t": "1941: 382 (Roosevelt)"
-              },
-              {
-                "year": 2003,
-                "v": 245,
-                "t": "2025: 225 by Trump, 13 by Biden"
               }
             ],
             "x": "year",
@@ -281,6 +276,22 @@
             "fontSize": 11,
             "textAnchor": "start",
             "dx": 4
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 262,
+                "t": "2025: 225 by Trump, 13 by Biden"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -4
           }
         ]
       }
