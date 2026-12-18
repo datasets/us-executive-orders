@@ -251,14 +251,6 @@
         },
         "marks": [
           {
-            "type": "areaY",
-            "x": "year",
-            "y": "year_total",
-            "fill": "#111827",
-            "fillOpacity": 0.06,
-            "tip": false
-          },
-          {
             "type": "line",
             "x": "year",
             "y": "year_total",
