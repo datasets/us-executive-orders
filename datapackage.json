@@ -1,7 +1,7 @@
 {
   "name": "us-executive-orders",
   "title": "US Executive Orders by President, 1937 to Today",
-  "description": "Donald Trump signed 238 executive orders in 2025, the most in any year since 1942, and 143 in his first 100 days, more than any president since at least 1937. Every numbered executive order since January 1937, with signing date, president and title, and counts by year and by president, from the National Archives' disposition tables and the Federal Register. Updated weekly.",
+  "description": "Donald Trump signed 225 executive orders in 2025, more than any president had signed in a year since 1942, and 143 in his first 100 days, more than any president since at least 1937. Every numbered executive order since January 1937, with signing date, president and title, and counts by year and by president, from the National Archives' disposition tables and the Federal Register. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -120,7 +120,7 @@
           {
             "name": "term_start",
             "type": "date",
-            "description": "Start of the term, or 1 January 1937 for Franklin D. Roosevelt (the tables start then)."
+            "description": "Start of the term, or 8 January 1937 for Franklin D. Roosevelt (the tables start with that day's order)."
           },
           {
             "name": "term_end",
@@ -201,7 +201,7 @@
           {
             "name": "title",
             "type": "string",
-            "description": "Title as the source gives it."
+            "description": "Title as the source gives it (a stray \"Executive Order No.\" left before some 1943 and 1946 titles is removed)."
           },
           {
             "name": "source",
@@ -230,7 +230,7 @@
     {
       "name": "orders-per-year",
       "title": "Trump signed more executive orders in 2025 than any president had in a year since 1942",
-      "description": "Executive orders signed each year, 1937 to date. The latest year is incomplete.",
+      "description": "Executive orders signed each year, 1937 to date; in a year when the presidency changed hands the bar includes both presidents. The latest year is incomplete.",
       "resourceName": "orders-by-year",
       "specType": "plot",
       "spec": {
@@ -262,9 +262,9 @@
                 "t": "1941: 382 (Roosevelt)"
               },
               {
-                "year": 2025,
+                "year": 2018,
                 "v": 255,
-                "t": "2025: 238 (Trump)"
+                "t": "2025: 225 by Trump, 13 by Biden"
               }
             ],
             "x": "year",

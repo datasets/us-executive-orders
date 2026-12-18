@@ -83,6 +83,11 @@ for path in sorted(glob.glob(os.path.join(A, "nara", "[12]*.html"))):
                            "heading missing in the NARA table; number inferred from the next entry"))
     for num, raw, note in entries:
         seg = plain(raw)
+        # a letter suffix printed outside the heading (10571-A)
+        suffix = re.match(r"-([A-Z])\s+", seg)
+        if suffix:
+            num, seg = f"{num}-{suffix.group(1)}", seg[suffix.end():]
+        nodate = re.search(r"Signed:\s*(" + MONTH + r")\s+(\d{4})\b", seg)
         s = SIGNED.search(seg)
         if not s:
             problems.append((page, num, seg[:300]))
@@ -90,19 +95,28 @@ for path in sorted(glob.glob(os.path.join(A, "nara", "[12]*.html"))):
         title = seg[:s.start()].strip()
         # page furniture before a headingless first entry (1989-reagan)
         title = re.sub(r"^.*Disposition Tables\s+", "", title) if note.startswith("heading missing") else title
+        # a stray "Executive Order No." left before the title on some 1943 and 1946 pages
+        title = re.sub(r"^Executive Order(?: No\.)?\s+(?=\D)", "", title)
         mon, day, yr = s.group(1), int(s.group(2)), int(s.group(3))
-        if yr < 1000:  # a dropped digit
-            note = f"NARA table gives year {yr}; year taken from the table's page ({year})"
+        if nodate:  # "Signed: August 1966": month and year only
+            mon, day, yr = nodate.group(1), 1, int(nodate.group(2))
+            note = f"NARA table gives no day ({nodate.group(1)} {yr}); the 1st is used"
+        elif yr < 1000:  # a dropped digit
+            note = f"NARA table reads \"{seg[s.start():].split(' Federal Register')[0].split(' Note:')[0].strip()[:52]}\"; year taken from the table's page ({year})"
             yr = year
         d = f"{yr:04d}-{datetime.strptime(mon[:3], '%b').month:02d}-{day:02d}"
         date.fromisoformat(d)
         if abs(int(d[:4]) - year) > 1:
             # a typo in the table's signing year: the page (arranged by year of
             # signature) gives the year
-            note = f"NARA table gives {d}; year taken from the table's page ({year})"
+            note = f"NARA table reads \"{seg[s.start():].split(' Federal Register')[0].split(' Note:')[0].strip()[:52]}\"; year taken from the table's page ({year})"
             d = f"{year}{d[4:]}"
             print(f"note: EO {num}: {note}")
-        if d >= "1994-01-01" or num in orders:
+        if d >= "1994-01-01":
+            continue
+        if num in orders:
+            # the only repeat in the tables is EO 8889, listed twice on the 1941 page
+            assert orders[num]["title"] == title, (num, orders[num]["title"], title)
             continue
         orders[num] = {"number": num, "signed": d, "title": title, "source": "NARA disposition tables", "page": page, "note": note}
 for p in problems:
@@ -163,7 +177,7 @@ with open(os.path.join(D, "orders-by-president.csv"), "w", newline="") as f:
     w.writerow(["president", "party", "term_start", "term_end", "orders", "years_in_office", "orders_per_year", "first_eo", "last_eo"])
     for i, (start, name, party) in enumerate(PRESIDENTS):
         os_ = by_pres[name]
-        s = max(start, "1937-01-01")  # the tables start in 1937
+        s = max(start, "1937-01-08")  # the tables start with the order of 8 January 1937
         e = PRESIDENTS[i + 1][0] if i + 1 < len(PRESIDENTS) else retrieved
         yrs = (date.fromisoformat(e) - date.fromisoformat(s)).days / 365.25
         nums = sorted((o["number"] for o in os_), key=key)
