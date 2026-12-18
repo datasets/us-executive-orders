@@ -1,0 +1,280 @@
+{
+  "name": "us-executive-orders",
+  "title": "US Executive Orders by President, 1937 to Today",
+  "description": "Donald Trump signed 238 executive orders in 2025, the most in any year since 1942, and 143 in his first 100 days, more than any president since at least 1937. Every numbered executive order since January 1937, with signing date, president and title, and counts by year and by president, from the National Archives' disposition tables and the Federal Register. Updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "executive orders by president",
+    "number of executive orders",
+    "how many executive orders has Trump signed",
+    "executive orders per year",
+    "presidential executive orders list",
+    "Federal Register executive orders",
+    "executive orders first 100 days",
+    "executive orders Roosevelt Truman",
+    "US presidents executive orders count",
+    "executive order numbers and dates"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Works of the US federal government (National Archives disposition tables, Federal Register): public domain in the United States under 17 U.S.C. 105",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office of the Federal Register, Federal Register API: executive orders (1994 on)",
+      "path": "https://www.federalregister.gov/developers/documentation/api/v1"
+    },
+    {
+      "title": "National Archives, Office of the Federal Register, Executive Orders Disposition Tables (1937-1993)",
+      "path": "https://www.archives.gov/federal-register/executive-orders/disposition"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 60,
+    "gate": {
+      "resources": {
+        "executive-orders": {
+          "key": "eo_number",
+          "dateField": "signing_date",
+          "minRows": 6900,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "orders-by-year",
+      "path": "data/orders-by-year.csv",
+      "title": "Executive orders by year and president",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of signing. The latest year is incomplete."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President in office on the signing date. Donald Trump's two terms are listed separately."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "President's party.",
+            "constraints": {
+              "enum": [
+                "Democratic",
+                "Republican"
+              ]
+            }
+          },
+          {
+            "name": "orders",
+            "type": "integer",
+            "description": "Executive orders that president signed that year."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "president"
+        ]
+      }
+    },
+    {
+      "name": "orders-by-president",
+      "path": "data/orders-by-president.csv",
+      "title": "Executive orders by president",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President in office on the signing date. Donald Trump's two terms are listed separately."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "President's party.",
+            "constraints": {
+              "enum": [
+                "Democratic",
+                "Republican"
+              ]
+            }
+          },
+          {
+            "name": "term_start",
+            "type": "date",
+            "description": "Start of the term, or 1 January 1937 for Franklin D. Roosevelt (the tables start then)."
+          },
+          {
+            "name": "term_end",
+            "type": "date",
+            "description": "End of the term; blank for the president in office."
+          },
+          {
+            "name": "orders",
+            "type": "integer",
+            "description": "Executive orders signed between term_start and term_end."
+          },
+          {
+            "name": "years_in_office",
+            "type": "number",
+            "description": "Years between term_start and term_end (or the retrieval date)."
+          },
+          {
+            "name": "orders_per_year",
+            "type": "number",
+            "description": "Orders divided by years in office."
+          },
+          {
+            "name": "first_eo",
+            "type": "string",
+            "description": "Lowest executive order number in the period."
+          },
+          {
+            "name": "last_eo",
+            "type": "string",
+            "description": "Highest executive order number in the period."
+          }
+        ],
+        "primaryKey": [
+          "president"
+        ]
+      }
+    },
+    {
+      "name": "executive-orders",
+      "path": "data/executive-orders.csv",
+      "title": "Every numbered executive order since 1937",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "eo_number",
+            "type": "string",
+            "description": "Executive order number. Some 1937-1967 orders carry a letter suffix (for example 9395-A)."
+          },
+          {
+            "name": "signing_date",
+            "type": "date",
+            "description": "Date the president signed the order."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of signing."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President in office on the signing date. Donald Trump's two terms are listed separately."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "President's party.",
+            "constraints": {
+              "enum": [
+                "Democratic",
+                "Republican"
+              ]
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title as the source gives it."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Where the row comes from: NARA disposition tables (signed before 1994) or the Federal Register API (1994 on).",
+            "constraints": {
+              "enum": [
+                "NARA disposition tables",
+                "Federal Register API"
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Corrections made to an evident error in the source table, with what the source says."
+          }
+        ],
+        "primaryKey": [
+          "eo_number"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "orders-per-year",
+      "title": "Trump signed more executive orders in 2025 than any president had in a year since 1942",
+      "description": "Executive orders signed each year, 1937 to date. The latest year is incomplete.",
+      "resourceName": "orders-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Executive orders signed"
+        },
+        "marks": [
+          {
+            "type": "rectY",
+            "x": "year",
+            "y": "orders",
+            "interval": 1,
+            "fill": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1941,
+                "v": 400,
+                "t": "1941: 382 (Roosevelt)"
+              },
+              {
+                "year": 2025,
+                "v": 255,
+                "t": "2025: 238 (Trump)"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "middle"
+          }
+        ]
+      }
+    }
+  ]
+}
