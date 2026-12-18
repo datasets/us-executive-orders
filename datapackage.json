@@ -247,6 +247,10 @@
         },
         "y": {
           "grid": true,
+          "domain": [
+            0,
+            420
+          ],
           "label": "Executive orders signed"
         },
         "marks": [
@@ -261,8 +265,8 @@
             "type": "text",
             "staticData": [
               {
-                "year": 1941,
-                "v": 400,
+                "year": 1943,
+                "v": 380,
                 "t": "1941: 382 (Roosevelt)"
               },
               {
@@ -275,7 +279,8 @@
             "y": "v",
             "text": "t",
             "fontSize": 11,
-            "textAnchor": "middle"
+            "textAnchor": "start",
+            "dx": 4
           }
         ]
       }
