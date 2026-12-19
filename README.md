@@ -2,7 +2,7 @@ How many executive orders does a president sign, and is Donald Trump's second te
 
 ## What stands out
 
-- **Trump's second term began with a burst not seen since the Second World War.** He signed 225 executive orders in 2025, more than any president had signed in a year since 1942, and 143 in his first 100 days, against 42 for Joe Biden and 33 in his own first term. The most in any first 100 days from 1937 to 2024 was Harry Truman's 54, in 1945.
+- **Trump's second term began with a burst not seen since the Second World War.** He signed 225 executive orders in 2025, more than any president had signed in a year since 1942, and 143 in his first 100 days, against 42 for Joe Biden and 33 in his own first term. The next most in the first 100 days of a term since 1937 was Franklin Roosevelt's 106, after his 1941 inauguration.
 - **Presidents had been signing fewer.** Franklin Roosevelt signed about 380 in 1941 alone. Presidents averaged about 70 a year in the 1950s to the 1970s and about 40 a year from the late 1980s to 2024: Barack Obama signed 276 in eight years.
 - **First years are often busy.** New presidents reverse their predecessor's orders and set up their own: Biden signed 77 in his first year and 29 in his second. But Kennedy, Nixon, Carter, Reagan and George H. W. Bush all signed more in their second year than their first.
 
