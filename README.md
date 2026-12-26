@@ -22,7 +22,7 @@ Nine of the year pages are no longer served by the National Archives (1953 for E
 
 ## Source and licence
 
-Office of the Federal Register, [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1), executive orders, and National Archives, [Executive Orders Disposition Tables](https://www.archives.gov/federal-register/executive-orders/disposition), retrieved 18 December 2026 and archived in `archive/`. Both are works of the US federal government and in the public domain in the United States (17 U.S.C. 105).
+Office of the Federal Register, [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1), executive orders, and National Archives, [Executive Orders Disposition Tables](https://www.archives.gov/federal-register/executive-orders/disposition), first retrieved on 18 December 2026 and archived in `archive/`. The Federal Register list is fetched again every week. Both are works of the US federal government and in the public domain in the United States (17 U.S.C. 105).
 
 ## Upkeep
 
